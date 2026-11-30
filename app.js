@@ -45,10 +45,10 @@ const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 const money = (n) => "$" + n.toLocaleString("es-MX") + " " + CONFIG.currency;
 const lerp = (a, b, t) => a + (b - a) * t;
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-const img = (p, side) => `assets/p/${p.img}-${side}.jpg?v=10`;
+const img = (p, side) => `assets/p/${p.img}-${side}.jpg?v=11`;
 // Fotos con modelo: assets/looks/<id>-front.jpg, <id>-back.jpg, <id>-extra.jpg (opcionales)
 const LOOK_SLOTS = ["front", "back", "extra"];
-const lookSrc = (p, slot) => `assets/looks/${p.id}-${slot}.jpg?v=10`;
+const lookSrc = (p, slot) => `assets/looks/${p.id}-${slot}.jpg?v=11`;
 const cardFront = (p) => (p.looks && p.looks[0]) || img(p, "front");
 const cardBack = (p) => (p.looks && p.looks[1]) || img(p, "back");
 function gallery(p) {
@@ -615,27 +615,8 @@ $$(".reveal").forEach((el) => revObs.observe(el));
     const active = $("#filters .chip.is-active").dataset.filter;
     renderGrid();
     if (active !== "all") $(`#filters .chip[data-filter="${active}"]`).click();
-    renderLookbook();
   });
 
-  function renderLookbook() {
-    const items = PRODUCTS.flatMap((p) => (isLocked(p) && !isSoon(p) ? p.looks.slice(0, 1) : p.looks).map((src, k) => ({ p, src, k })));
-    const sec = $("#lookbook"), rail = $("#lookRail");
-    rail.innerHTML = items.map(({ p, src, k }) => `
-      <figure class="look${isLocked(p) ? " is-locked" : ""}" data-id="${p.id}" data-cursor="${isLocked(p) ? (isSoon(p) ? "Pronto" : "Oculta") : "Ver"}">
-        <img src="${src}" alt="${isLocked(p) ? "" : `${p.name} — look ${k + 1}`}" loading="lazy" draggable="false" class="${isLocked(p) ? "censor" : ""}" />
-        ${isLocked(p) ? `<span class="censor-label"><b>${isSoon(p) ? "Lo que sigue" : "Clasificada"}</b><span class=mono>${isSoon(p) ? "Próximamente" : "Aún no se revela"}</span></span>` : ""}
-        <figcaption><b>${shownName(p)}</b><span class="mono">${isLocked(p) ? "Pronto" : money(p.price)}</span></figcaption>
-      </figure>`).join("");
-    sec.hidden = false;
-    rail.addEventListener("click", (e) => { const f = e.target.closest(".look"); if (f && !rail.dragged) openModal(f.dataset.id); });
-    // arrastrar para desplazar
-    let down = false, x0 = 0, s0 = 0;
-    rail.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse") return; down = true; rail.dragged = false; x0 = e.clientX; s0 = rail.scrollLeft; rail.classList.add("grab"); });
-    addEventListener("pointermove", (e) => { if (!down) return; const dx = e.clientX - x0; if (Math.abs(dx) > 5) rail.dragged = true; rail.scrollLeft = s0 - dx; });
-    addEventListener("pointerup", () => { down = false; rail.classList.remove("grab"); setTimeout(() => (rail.dragged = false), 0); });
-    $$(".reveal", sec).forEach((el) => revObs.observe(el));
-  }
 })();
 
 /* ---------- easter eggs del cuarto ---------- */
