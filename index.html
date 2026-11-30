@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>CREED — Celestial</title>
+  <meta name="description" content="CREED Society. Streetwear de culto: playeras boxy, washed y distressed, y el conjunto Training Society." />
+  <meta name="theme-color" content="#060607" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="icons/favicon.png" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Creed" />
+  <meta property="og:title" content="CREED — Celestial" />
+  <meta property="og:description" content="Streetwear de culto con alma celestial. Playeras boxy y el conjunto Training Society." />
+  <meta property="og:image" content="icons/icon-512.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=7" />
+</head>
+<body>
+  <!-- Loader -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <img src="assets/isotipo.png" alt="" class="loader__mark" />
+    <span class="loader__count mono" id="loaderCount">000</span>
+  </div>
+
+  <!-- Ambient glow + grain -->
+  <div class="ambient" aria-hidden="true">
+    <span class="blob blob--a" id="blobA"></span>
+    <span class="blob blob--b" id="blobB"></span>
+    <span class="blob blob--c"></span>
+    <span class="heaven-light"></span>
+  </div>
+  <canvas class="sky" id="sky" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Cursor -->
+  <div class="cursor" id="cursor" aria-hidden="true"><span class="cursor__label" id="cursorLabel"></span></div>
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+
+  <!-- Nav -->
+  <header class="nav glass" id="nav">
+    <a href="#top" class="nav__logo" aria-label="CREED inicio"><img src="assets/logotipo.png" alt="Creed" /></a>
+    <nav class="nav__links" aria-label="Principal">
+      <a href="#shop">Shop</a>
+      <a href="#esencia">Esencia</a>
+      <a href="#room">Room</a>
+      <a href="#fit">Fit</a>
+      <a href="#club">Club</a>
+    </nav>
+    <div class="nav__right">
+      <span class="nav__status mono"><i class="pulse"></i>Tienda abierta</span>
+      <button class="cart-btn" id="cartOpen" aria-label="Abrir carrito">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="cart-btn__count" id="cartCount">0</span>
+      </button>
+      <button class="menu-btn" id="menuBtn" aria-label="Menú" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#shop">Shop</a><a href="#esencia">Esencia</a><a href="#room">Room</a><a href="#fit">Fit</a><a href="#club">Club</a>
+  </div>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero" id="hero">
+      <div class="hero__meta mono">
+        <span>[ Creed Society ]</span>
+        <span>Celestial — MMXXVI</span>
+        <span class="hide-sm">Edición limitada</span>
+      </div>
+
+      <h1 class="hero__title" id="heroTitle" aria-label="Creed">
+        <span class="hero__word" data-split>CREED</span>
+      </h1>
+
+      <div class="hero__rays" aria-hidden="true"></div>
+      <div class="hero__mark" id="heroMark">
+        <span class="hero__halo"></span>
+        <img src="assets/isotipo.png" alt="" />
+        <span class="hero__ring"></span>
+      </div>
+
+      <div class="hero__bottom">
+        <div class="hero__copy">
+          <p class="eyebrow mono">✦ Lo que crees, lo vistes</p>
+          <p class="hero__sub">Nacido entre las nubes, bajo la luz.</p>
+          <p class="hero__lead">Streetwear de culto con alma celestial. Algodón lavado, cortes boxy y gráficos que bajan del cielo a tu rack.</p>
+          <div class="hero__ctas">
+            <a href="#shop" class="btn btn--light magnetic"><span>Ver prendas</span></a>
+            <a href="#club" class="btn btn--ghost magnetic"><span>Únete al club</span></a>
+          </div>
+        </div>
+
+        <article class="hero__card glass" id="heroCard">
+          <div class="hero__card-top">
+            <span class="mono">01 / Destacado</span>
+            <span class="tag">Nuevo</span>
+          </div>
+          <div class="hero__card-img" id="heroCardImg">
+            <img src="assets/p/society-back.jpg" alt="Playera Creed Society Tiger, espalda" id="heroCardPic" />
+          </div>
+          <div class="hero__card-foot">
+            <div>
+              <strong id="heroCardName">Creed Society Tiger</strong>
+              <span class="mono muted" id="heroCardPrice">$649 MXN</span>
+            </div>
+            <button class="round-btn" id="heroCardFlip" aria-label="Voltear prenda">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <a href="#shop" class="hero__scroll mono" aria-label="Bajar">Scroll <span>↓</span></a>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track" id="marquee">
+        <span>Creed Society</span><i>✦</i><span>Training Society</span><i>✦</i><span>868</span><i>✦</i><span>Boxy fit</span><i>✦</i><span>Celestial</span><i>✦</i><span>Washed &amp; Distressed</span><i>✦</i>
+        <span>Creed Society</span><i>✦</i><span>Training Society</span><i>✦</i><span>868</span><i>✦</i><span>Boxy fit</span><i>✦</i><span>Celestial</span><i>✦</i><span>Washed &amp; Distressed</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- SHOP -->
+    <section class="shop section" id="shop">
+      <div class="section__head">
+        <div>
+          <p class="eyebrow mono">II — Stock</p>
+          <h2 class="h2 reveal">Todas las <em>prendas</em></h2>
+        </div>
+        <div class="filters" role="tablist" aria-label="Filtrar productos" id="filters">
+          <button class="chip is-active" data-filter="all" role="tab" aria-selected="true">Todo <sup id="countAll"></sup></button>
+          <button class="chip" data-filter="playera" role="tab" aria-selected="false">Playeras</button>
+          <button class="chip" data-filter="tank" role="tab" aria-selected="false">Tanks</button>
+          <button class="chip" data-filter="short" role="tab" aria-selected="false">Shorts</button>
+          <button class="chip" data-filter="set" role="tab" aria-selected="false">Conjunto</button>
+          <span class="chip-glider" id="chipGlider"></span>
+        </div>
+      </div>
+      <p class="shop__hint mono muted">Pasa el cursor para ver la espalda · Click para detalle · <kbd>+</kbd> agrega rápido</p>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <!-- LOOKBOOK (aparece solo cuando hay fotos en assets/looks) -->
+    <section class="lookbook section" id="lookbook" hidden>
+      <div class="section__head">
+        <div>
+          <p class="eyebrow mono">III — Lookbook</p>
+          <h2 class="h2 reveal">Entre las <em>nubes</em></h2>
+        </div>
+        <p class="mono muted">Arrastra o usa la rueda →</p>
+      </div>
+      <div class="lookbook__rail" id="lookRail"></div>
+    </section>
+
+    <!-- ESENCIA / MANIFESTO -->
+    <section class="esencia section" id="esencia">
+      <div class="esencia__media" id="spot">
+        <img src="assets/portrait.jpg" alt="Retrato con el isotipo de Creed pintado en el rostro" />
+        <div class="esencia__veil"></div>
+        <span class="esencia__hint mono">Mueve la luz</span>
+      </div>
+      <div class="esencia__text">
+        <p class="eyebrow mono">IV — Esencia</p>
+        <p class="manifesto" id="manifesto">
+          Creed no es un logo. Es una marca que se lleva en la piel. Una estrella partida que dice lo que crees sin pedir permiso. Hecho para los que entrenan de noche, los que crean en su cuarto y los que se visten para sí mismos.
+        </p>
+        <div class="stats">
+          <div><span class="stat__num" data-count="8">0</span><span class="mono muted">prendas disponibles</span></div>
+          <div><span class="stat__num" data-count="100">0</span><span class="mono muted">% algodón lavado</span></div>
+          <div><span class="stat__num" data-count="868">0</span><span class="mono muted">el número</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROOM -->
+    <section class="room" id="room">
+      <div class="room__sticky">
+        <div class="room__head">
+          <div>
+            <p class="eyebrow mono">V — Creed Room</p>
+            <h2 class="h2">Donde vive <em>la ropa</em></h2>
+          </div>
+          <div class="room__controls">
+            <button class="lamp" id="lamp" aria-pressed="true">
+              <span class="lamp__track"><span class="lamp__knob"></span></span>
+              <span class="mono" id="lampLabel">Luz cálida</span>
+            </button>
+            <span class="eggs mono" id="eggs" title="Hay prendas escondidas en cajas y cajones"><i>✦</i> Ocultas <b id="eggCount">0</b>/3</span>
+            <span class="mono muted room__progress"><span id="roomIdx">01</span> / 04</span>
+          </div>
+        </div>
+        <div class="room__rail" id="roomRail">
+          <figure class="room__panel">
+            <img src="assets/room-3.jpg" alt="Cuarto con escritorio y rack de ropa" />
+            <button class="hotspot" style="left:47%;top:37%" data-product="tribal" aria-label="Ver Tribal Pinstripe"><span></span></button>
+            <button class="hotspot" style="left:54.5%;top:41%" data-product="spider" aria-label="Ver Web Studded"><span></span></button>
+            <button class="hotspot" style="left:62%;top:38%" data-product="society" aria-label="Ver Creed Society Tiger"><span></span></button>
+            <button class="egg" style="left:59%;top:61%" data-product="tank" data-where="la caja" aria-label="Abrir la caja"><span></span></button>
+            <figcaption class="mono">El rack — toca las prendas</figcaption>
+          </figure>
+          <figure class="room__panel">
+            <img src="assets/room-1.jpg" alt="Cuarto con cama, posters y rack" />
+            <button class="hotspot" style="left:21%;top:34%" data-product="tiger" aria-label="Ver CS Tiger"><span></span></button>
+            <button class="hotspot" style="left:31%;top:37%" data-product="jersey" aria-label="Ver Color Block Jersey"><span></span></button>
+            <figcaption class="mono">Noche 01</figcaption>
+          </figure>
+          <figure class="room__panel">
+            <img src="assets/room-2.jpg" alt="Escritorio con laptop, lámpara y rack" />
+            <button class="hotspot" style="left:87%;top:28%" data-product="society" aria-label="Ver Creed Society Tiger"><span></span></button>
+            <button class="egg" style="left:72.5%;top:65%" data-product="shorts" data-where="el cajón del escritorio" aria-label="Abrir el cajón del escritorio"><span></span></button>
+            <figcaption class="mono">Setup — algo brilla en el escritorio</figcaption>
+          </figure>
+          <figure class="room__panel">
+            <img src="assets/room-4.jpg" alt="Cuarto con cuadros, cómoda y lámpara" />
+            <button class="egg" style="left:79%;top:57%" data-product="vision" data-where="la cómoda" aria-label="Abrir la cómoda"><span></span></button>
+            <figcaption class="mono">Después de entrenar</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- FIT -->
+    <section class="fit section" id="fit">
+      <div class="section__head">
+        <div>
+          <p class="eyebrow mono">VI — Fit</p>
+          <h2 class="h2 reveal">Encuentra tu <em>talla</em></h2>
+        </div>
+      </div>
+      <div class="fit__grid">
+        <div class="fit__media" id="fitMedia">
+          <img src="assets/model-a.jpg" alt="Dos modelos de espalda: fit regular y fit boxy" class="fit__img fit__img--a" />
+          <img src="assets/model-b.jpg" alt="" class="fit__img fit__img--b" />
+          <button class="fit__pin" style="left:30%;top:30%" data-fit="regular"><span class="mono">Regular</span></button>
+          <button class="fit__pin" style="left:72%;top:28%" data-fit="boxy"><span class="mono">Boxy</span></button>
+          <span class="fit__hint mono">Mueve el cursor para girar</span>
+        </div>
+
+        <form class="fit__calc glass" id="fitCalc" onsubmit="return false">
+          <p class="mono muted">Calculadora de talla</p>
+          <label class="range">
+            <span>Estatura <b id="hVal">175 cm</b></span>
+            <input type="range" id="h" min="150" max="200" value="175" />
+          </label>
+          <label class="range">
+            <span>Peso <b id="wVal">72 kg</b></span>
+            <input type="range" id="w" min="45" max="120" value="72" />
+          </label>
+          <div class="seg" role="radiogroup" aria-label="Cómo te gusta">
+            <button type="button" class="seg__opt" data-pref="0" role="radio" aria-checked="false">Ajustada</button>
+            <button type="button" class="seg__opt is-on" data-pref="1" role="radio" aria-checked="true">Boxy</button>
+            <button type="button" class="seg__opt" data-pref="2" role="radio" aria-checked="false">Oversized</button>
+            <span class="seg__glider"></span>
+          </div>
+          <div class="fit__result">
+            <span class="mono muted">Tu talla</span>
+            <span class="fit__size" id="fitSize">M</span>
+            <span class="mono muted" id="fitNote">Boxy clásico, cae justo en la cadera.</span>
+          </div>
+          <div class="sizes-table" id="sizesTable">
+            <div class="row head mono"><span>Talla</span><span>Pecho</span><span>Largo</span></div>
+            <div class="row" data-size="S"><span>S</span><span>54 cm</span><span>66 cm</span></div>
+            <div class="row" data-size="M"><span>M</span><span>57 cm</span><span>68 cm</span></div>
+            <div class="row" data-size="L"><span>L</span><span>60 cm</span><span>70 cm</span></div>
+            <div class="row" data-size="XL"><span>XL</span><span>63 cm</span><span>72 cm</span></div>
+            <div class="row" data-size="XXL"><span>XXL</span><span>66 cm</span><span>74 cm</span></div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- CLUB -->
+    <section class="club" id="club">
+      <div class="club__bg-word" aria-hidden="true">CREED</div>
+      <div class="club__card glass">
+        <span class="pill glass mono"><img src="assets/isotipo.png" alt="" />Creed Club</span>
+        <h2 class="club__title">Lo nuevo<br />llega en</h2>
+        <div class="countdown" id="countdown" aria-live="polite">
+          <div><b data-cd="d">00</b><span class="mono">días</span></div>
+          <div><b data-cd="h">00</b><span class="mono">hrs</span></div>
+          <div><b data-cd="m">00</b><span class="mono">min</span></div>
+          <div><b data-cd="s">00</b><span class="mono">seg</span></div>
+        </div>
+        <p class="muted">Acceso anticipado, piezas que no salen a tienda y el aviso antes que nadie.</p>
+        <form class="club__form" id="clubForm" novalidate>
+          <input type="email" id="clubEmail" placeholder="tu@correo.com" aria-label="Correo electrónico" required />
+          <button class="btn btn--light" type="submit"><span>Quiero entrar</span></button>
+        </form>
+        <div class="socials">
+          <a href="#" class="round-btn" aria-label="Instagram"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+          <a href="#" class="round-btn" aria-label="TikTok"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.5 3 2.5 5 5.5 5"/></svg></a>
+          <a href="#" class="round-btn" aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.8L4 20Z"/></svg></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <img src="assets/logotipo.png" alt="Creed" class="footer__logo" />
+    <div class="footer__cols mono">
+      <div><span class="muted">Tienda</span><a href="#shop">Prendas</a><a href="#fit">Guía de tallas</a><a href="#club">Club</a></div>
+      <div><span class="muted">Ayuda</span><a href="#">Envíos</a><a href="#">Cambios</a><a href="#">Contacto</a></div>
+      <div><span class="muted">Social</span><a href="#">Instagram</a><a href="#">TikTok</a></div>
+    </div>
+    <div class="footer__base mono muted"><span>© 2026 Creed Society</span><span>Lo que crees, lo vistes ✦</span></div>
+  </footer>
+
+  <!-- Product modal -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__panel glass" role="dialog" aria-modal="true" aria-labelledby="mName">
+      <button class="modal__close round-btn" data-close aria-label="Cerrar">✕</button>
+      <div class="modal__media" id="mMedia">
+        <img id="mImg" alt="" />
+        <div class="modal__thumbs" id="mThumbs"></div>
+        <span class="modal__zoom mono">Zoom: pasa el cursor</span>
+        <button class="modal__nav modal__nav--prev round-btn" id="mPrev" aria-label="Foto anterior">‹</button>
+        <button class="modal__nav modal__nav--next round-btn" id="mNext" aria-label="Foto siguiente">›</button>
+      </div>
+      <div class="modal__info">
+        <p class="mono muted" id="mLine"></p>
+        <h3 id="mName"></h3>
+        <p class="modal__price" id="mPrice"></p>
+        <button class="modal__set" id="mSet" hidden></button>
+        <p class="muted" id="mDesc"></p>
+        <div>
+          <div class="modal__label mono"><span>Talla</span><a href="#fit" data-close>¿Cuál es la mía?</a></div>
+          <div class="sizes" id="mSizes"></div>
+        </div>
+        <div class="qty">
+          <button type="button" id="mMinus" aria-label="Menos">−</button>
+          <span id="mQty">1</span>
+          <button type="button" id="mPlus" aria-label="Más">+</button>
+        </div>
+        <button class="btn btn--light btn--block" id="mAdd"><span>Agregar al carrito</span></button>
+        <ul class="modal__bullets mono muted">
+          <li>✦ Envío a todo México</li>
+          <li>✦ Cambios de talla gratis en 15 días</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart drawer -->
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer__backdrop" data-close-cart></div>
+    <div class="drawer__panel glass" role="dialog" aria-modal="true" aria-label="Carrito">
+      <div class="drawer__head">
+        <h3>Tu carrito</h3>
+        <button class="round-btn" data-close-cart aria-label="Cerrar carrito">✕</button>
+      </div>
+      <div class="drawer__ship">
+        <span class="mono" id="shipText">Te faltan $1,200 para envío gratis</span>
+        <span class="ship-bar"><i id="shipBar"></i></span>
+      </div>
+      <div class="drawer__items" id="cartItems"></div>
+      <div class="drawer__foot">
+        <div class="drawer__total"><span>Total</span><strong id="cartTotal">$0 MXN</strong></div>
+        <button class="btn btn--light btn--block" id="checkout"><span>Finalizar pedido</span></button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="found" id="found" aria-hidden="true">
+    <div class="found__panel glass" role="dialog" aria-modal="true" aria-labelledby="foundTitle">
+      <span class="found__burst"></span>
+      <p class="mono muted" id="foundWhere">Encontraste algo</p>
+      <div class="found__img"><img id="foundImg" alt="" /></div>
+      <h3 id="foundTitle"></h3>
+      <p class="mono muted" id="foundCount"></p>
+      <div class="found__ctas">
+        <button class="btn btn--light" id="foundView"><span>Ver prenda</span></button>
+        <button class="btn btn--ghost" data-close-found><span>Seguir buscando</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="app.js?v=7"></script>
+</body>
+</html>
