@@ -45,10 +45,10 @@ const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 const money = (n) => "$" + n.toLocaleString("es-MX") + " " + CONFIG.currency;
 const lerp = (a, b, t) => a + (b - a) * t;
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-const img = (p, side) => `assets/p/${p.img}-${side}.jpg?v=9`;
+const img = (p, side) => `assets/p/${p.img}-${side}.jpg?v=10`;
 // Fotos con modelo: assets/looks/<id>-front.jpg, <id>-back.jpg, <id>-extra.jpg (opcionales)
 const LOOK_SLOTS = ["front", "back", "extra"];
-const lookSrc = (p, slot) => `assets/looks/${p.id}-${slot}.jpg?v=9`;
+const lookSrc = (p, slot) => `assets/looks/${p.id}-${slot}.jpg?v=10`;
 const cardFront = (p) => (p.looks && p.looks[0]) || img(p, "front");
 const cardBack = (p) => (p.looks && p.looks[1]) || img(p, "back");
 function gallery(p) {
