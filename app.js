@@ -9,28 +9,34 @@ const CONFIG = {
   whatsapp: "528681907445",
   currency: "MXN",
   freeShipping: 1200,
-  // Fecha de lo próximo que sale (cuenta regresiva del Club)
-  nextDrop: "2026-12-12T20:00:00",
 };
 
 const PRODUCTS = [
-  { id: "society", name: "Creed Society Tiger", line: "Sun Fade Distressed Boxy", cat: "playera", price: 649, tag: "Nuevo", hot: true,
-    desc: "Lavado sun fade y bordes desgastados. Tigres en blanco y rojo en la espalda, firma Creed Society al frente.", img: "society" },
-  { id: "vision", name: "Vision", line: "Vintage Washed Oversized", cat: "playera", price: 699, tag: "Limitada", hot: true,
-    desc: "Corte oversized con lavado vintage. Gráfico full color en frente y espalda, para que no pase desapercibida.", img: "vision" },
-  { id: "spider", name: "Web Studded", line: "Washed Boxy Studded", cat: "playera", price: 699, tag: "Studs",
-    desc: "Cuello con estoperoles metálicos y gráfico de telaraña en tono hueso. Algodón pesado lavado.", img: "spider" },
-  { id: "jersey", name: "Color Block Jersey", line: "Unisex V-Neck", cat: "playera", price: 599, tag: "",
-    desc: "Bloques negro y blanco en hombros, logo oval al frente y C.REED en la espalda. Vibra de uniforme.", img: "jersey" },
-  { id: "tiger", name: "CS Tiger", line: "Boxy Tee", cat: "playera", price: 549, tag: "",
-    desc: "Logo pequeño al frente y el tigre con la estrella CS en la espalda. La básica que no es básica.", img: "tiger" },
-  { id: "tribal", name: "Tribal Pinstripe", line: "Boxy Tee", cat: "playera", price: 599, tag: "",
-    desc: "Tela con rayas finas y gráfico tribal en degradado sobre la espalda. Isotipo al pecho.", img: "tribal" },
   { id: "tank", name: "Training Society 868", line: "Cut-Off Tank", cat: "tank", price: 449, tag: "Conjunto", set: "training", pair: "shorts",
     desc: "Tank sin mangas para entrenar. 868 al frente con logos pequeños, Training Society en la espalda.", img: "tank" },
   { id: "shorts", name: "Training Society Shorts", line: "Track Short", cat: "short", price: 549, tag: "Conjunto", set: "training", pair: "tank",
     desc: "Short con vivos blancos laterales, cintura con cordón y CREED 868 en la pierna.", img: "shorts" },
+  // locked: "soon" = la que sigue (se ve censurada pero con nombre); true = censurada por completo
+  { id: "jersey", name: "Block Jersey", line: "Unisex V-Neck", cat: "playera", price: 599, locked: "soon",
+    desc: "Bloques negro y blanco en hombros, logo oval al frente y C.REED en la espalda. Vibra de uniforme.", img: "jersey" },
+  { id: "society", name: "Creed Society Tiger", line: "Sun Fade Distressed Boxy", cat: "playera", price: 649, locked: true,
+    desc: "Lavado sun fade y bordes desgastados.", img: "society" },
+  { id: "vision", name: "Vision", line: "Vintage Washed Oversized", cat: "playera", price: 699, locked: true,
+    desc: "Corte oversized con lavado vintage.", img: "vision" },
+  { id: "spider", name: "Web Studded", line: "Washed Boxy Studded", cat: "playera", price: 699, locked: true,
+    desc: "Cuello con estoperoles metálicos.", img: "spider" },
+  { id: "tiger", name: "CS Tiger", line: "Boxy Tee", cat: "playera", price: 549, locked: true,
+    desc: "La básica que no es básica.", img: "tiger" },
+  { id: "tribal", name: "Tribal Pinstripe", line: "Boxy Tee", cat: "playera", price: 599, locked: true,
+    desc: "Tela con rayas finas.", img: "tribal" },
 ];
+// Cómo se muestra una prenda bloqueada
+const isLocked = (p) => !!p.locked;
+const isSoon = (p) => p.locked === "soon";
+const shownName = (p) => (!isLocked(p) || isSoon(p) ? p.name : "Clasificada");
+function lockedToast(p) {
+  toast(isSoon(p) ? "✦ Block Jersey es lo que sigue — únete al club para saber cuándo" : "✦ Esta prenda todavía no se revela");
+}
 const SIZES = ["S", "M", "L", "XL", "XXL"];
 
 /* ---------- helpers ---------- */
@@ -39,10 +45,10 @@ const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 const money = (n) => "$" + n.toLocaleString("es-MX") + " " + CONFIG.currency;
 const lerp = (a, b, t) => a + (b - a) * t;
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-const img = (p, side) => `assets/p/${p.img}-${side}.jpg?v=7`;
+const img = (p, side) => `assets/p/${p.img}-${side}.jpg?v=9`;
 // Fotos con modelo: assets/looks/<id>-front.jpg, <id>-back.jpg, <id>-extra.jpg (opcionales)
 const LOOK_SLOTS = ["front", "back", "extra"];
-const lookSrc = (p, slot) => `assets/looks/${p.id}-${slot}.jpg?v=7`;
+const lookSrc = (p, slot) => `assets/looks/${p.id}-${slot}.jpg?v=9`;
 const cardFront = (p) => (p.looks && p.looks[0]) || img(p, "front");
 const cardBack = (p) => (p.looks && p.looks[1]) || img(p, "back");
 function gallery(p) {
@@ -151,7 +157,7 @@ const sectionObs = new IntersectionObserver((ents) => {
     if (en.isIntersecting) navLinks.forEach((a) => a.classList.toggle("is-active", a.getAttribute("href") === "#" + en.target.id));
   });
 }, { rootMargin: "-45% 0px -50% 0px" });
-["shop", "esencia", "room", "fit", "club"].forEach((id) => sectionObs.observe(document.getElementById(id)));
+["shop", "esencia", "room", "club"].forEach((id) => sectionObs.observe(document.getElementById(id)));
 
 const menuBtn = $("#menuBtn"), mobileMenu = $("#mobileMenu");
 menuBtn.addEventListener("click", () => {
@@ -181,7 +187,7 @@ $$("a", mobileMenu).forEach((a) => a.addEventListener("click", () => menuBtn.cli
 
 /* ---------- hero featured card ---------- */
 (function heroCardCycle() {
-  const featured = ["society", "vision", "spider", "jersey"];
+  const featured = PRODUCTS.filter((p) => !isLocked(p)).map((p) => p.id);
   let i = 0, side = "back";
   const box = $("#heroCardImg"), pic = $("#heroCardPic");
   const show = (id, s) => {
@@ -211,7 +217,26 @@ $$("a", mobileMenu).forEach((a) => a.addEventListener("click", () => menuBtn.cli
 /* ---------- shop grid ---------- */
 const grid = $("#grid");
 function renderGrid() {
-grid.innerHTML = PRODUCTS.map((p, i) => `
+grid.innerHTML = PRODUCTS.map((p, i) => {
+  if (isLocked(p)) {
+    const soon = isSoon(p);
+    return `
+  <article class="card enter is-locked${soon ? " is-soon" : ""}" data-id="${p.id}" data-cat="${p.cat}" style="animation-delay:${i * 0.06}s" data-cursor="${soon ? "Pronto" : "Oculta"}">
+    <div class="card__inner">
+      <div class="card__img">
+        <img class="front censor${p.looks?.length ? " is-look" : ""}" src="${cardFront(p)}" alt="" loading="lazy" aria-hidden="true" />
+        <span class="censor-label">${soon ? "<b>Lo que sigue</b><span class=mono>Próximamente</span>" : "<b>Clasificada</b><span class=mono>Aún no se revela</span>"}</span>
+        ${soon ? `<span class="card__badge"><span class="tag hot">Lo que sigue</span></span>` : ""}
+        <span class="card__side">0${i + 1}</span>
+      </div>
+    </div>
+    <div class="card__meta">
+      <div><h3>${soon ? p.name : '<span class="redact" aria-label="Nombre oculto"></span>'}</h3><p class="mono muted">${soon ? "Próximamente" : "Muy pronto"}</p></div>
+      <span class="card__price muted">—</span>
+    </div>
+  </article>`;
+  }
+  return `
   <article class="card enter" data-id="${p.id}" data-cat="${p.cat}" data-set="${p.set || ""}" style="animation-delay:${i * 0.06}s" data-cursor="Ver">
     <div class="card__inner">
       <div class="card__img">
@@ -227,7 +252,8 @@ grid.innerHTML = PRODUCTS.map((p, i) => `
       <div><h3>${p.name}</h3><p class="mono muted">${p.line}</p></div>
       <span class="card__price">${money(p.price)}</span>
     </div>
-  </article>`).join("");
+  </article>`;
+}).join("");
 bindTilt();
 }
 $("#countAll").textContent = PRODUCTS.length;
@@ -282,7 +308,7 @@ placeGlider();
 
 /* ---------- cart ---------- */
 let cart = [];
-try { cart = JSON.parse(localStorage.getItem("creed-cart") || "[]").filter((l) => byId(l.id)); } catch { cart = []; }
+try { cart = JSON.parse(localStorage.getItem("creed-cart") || "[]").filter((l) => byId(l.id) && !isLocked(byId(l.id))); } catch { cart = []; }
 const saveCart = () => localStorage.setItem("creed-cart", JSON.stringify(cart));
 
 function addToCart(id, size, qty = 1) {
@@ -310,6 +336,7 @@ function flyToCart(fromEl, src) {
 let preferredSize = "M";
 function quickAdd(id, el) {
   const p = byId(id);
+  if (isLocked(p)) return lockedToast(p);
   flyToCart(el, cardFront(p));
   setTimeout(() => addToCart(id, preferredSize), reduce ? 0 : 650);
   toast(`✦ ${p.name} · talla ${preferredSize} agregada`);
@@ -376,6 +403,7 @@ function showSlide(i) {
 }
 function openModal(id) {
   const p = byId(id);
+  if (isLocked(p)) return lockedToast(p);
   mState = { id, size: null, qty: 1, i: 0, g: gallery(p) };
   $("#mImg").src = mState.g[0].src; $("#mImg").alt = `${p.name} — ${mState.g[0].label}`;
   $("#mThumbs").innerHTML = mState.g.map((x, k) => `<button type="button" class="${k ? "" : "is-active"}" data-k="${k}" aria-label="${x.label}"><img src="${x.src}" alt="" /><span class="mono">${x.label}</span></button>`).join("");
@@ -518,7 +546,9 @@ $("#mAdd").addEventListener("click", () => {
   $$(".hotspot").forEach((h) => {
     const p = byId(h.dataset.product);
     h.addEventListener("pointerenter", () => {
-      tip.innerHTML = `<img src="${cardFront(p)}" alt="" /><div><b>${p.name}</b><span class="mono muted">${money(p.price)}</span></div>`;
+      tip.innerHTML = isLocked(p)
+        ? `<img src="${cardFront(p)}" alt="" class="censor" /><div><b>${shownName(p)}</b><span class="mono muted">${isSoon(p) ? "Próximamente" : "Aún no se revela"}</span></div>`
+        : `<img src="${cardFront(p)}" alt="" /><div><b>${p.name}</b><span class="mono muted">${money(p.price)}</span></div>`;
       const r = h.getBoundingClientRect();
       tip.style.left = Math.min(innerWidth - 230, r.right + 10) + "px";
       tip.style.top = r.top - 10 + "px";
@@ -529,65 +559,8 @@ $("#mAdd").addEventListener("click", () => {
   });
 })();
 
-/* ---------- fit: rotate reveal + size calculator ---------- */
-(function fit() {
-  const media = $("#fitMedia");
-  const set = (v) => media.style.setProperty("--fx", v + "%");
-  media.addEventListener("pointermove", (e) => {
-    const r = media.getBoundingClientRect();
-    set(100 - ((e.clientX - r.left) / r.width) * 100);
-  });
-  media.addEventListener("pointerleave", () => set(100));
-  media.dataset.cursor = "Girar";
-
-  const h = $("#h"), w = $("#w");
-  let pref = 1;
-  const notes = [
-    "Más pegada al cuerpo, ideal para el gym.",
-    "Boxy clásico, cae justo en la cadera.",
-    "Holgada de verdad, hombro caído.",
-  ];
-  const fill = (el) => el.style.setProperty("--p", ((el.value - el.min) / (el.max - el.min)) * 100 + "%");
-  function calc() {
-    fill(h); fill(w);
-    $("#hVal").textContent = h.value + " cm";
-    $("#wVal").textContent = w.value + " kg";
-    const score = +w.value + (h.value - 170) * 0.5;
-    let i = score < 60 ? 0 : score < 71 ? 1 : score < 83 ? 2 : score < 95 ? 3 : 4;
-    if (pref === 0) i = Math.max(0, i - 1);
-    if (pref === 2) i = Math.min(4, i + 1);
-    const size = SIZES[i];
-    const out = $("#fitSize");
-    if (out.textContent !== size) { out.textContent = size; out.classList.remove("pop"); void out.offsetWidth; out.classList.add("pop"); }
-    $("#fitNote").textContent = notes[pref];
-    $$("#sizesTable .row[data-size]").forEach((r) => r.classList.toggle("is-on", r.dataset.size === size));
-    preferredSize = size;
-  }
-  h.addEventListener("input", calc); w.addEventListener("input", calc);
-
-  const opts = $$(".seg__opt"), glide = $(".seg__glider");
-  function setPref(v) {
-    pref = v;
-    opts.forEach((o) => { const on = +o.dataset.pref === v; o.classList.toggle("is-on", on); o.setAttribute("aria-checked", on); });
-    glide.style.transform = `translateX(${v * 100}%)`;
-    $$(".fit__pin").forEach((p) => p.classList.toggle("is-on", (p.dataset.fit === "regular" && v === 0) || (p.dataset.fit === "boxy" && v >= 1)));
-    calc();
-  }
-  opts.forEach((o) => o.addEventListener("click", () => setPref(+o.dataset.pref)));
-  $$(".fit__pin").forEach((p) => p.addEventListener("click", () => setPref(p.dataset.fit === "regular" ? 0 : 1)));
-  setPref(1);
-})();
-
-/* ---------- club: countdown + waitlist ---------- */
+/* ---------- club: lista de correo ---------- */
 (function club() {
-  const target = new Date(CONFIG.nextDrop).getTime();
-  const els = Object.fromEntries($$("[data-cd]").map((e) => [e.dataset.cd, e]));
-  function tick() {
-    let d = Math.max(0, target - Date.now()) / 1000;
-    const v = { d: Math.floor(d / 86400), h: Math.floor((d % 86400) / 3600), m: Math.floor((d % 3600) / 60), s: Math.floor(d % 60) };
-    for (const k in v) { const s = String(v[k]).padStart(2, "0"); if (els[k].textContent !== s) els[k].textContent = s; }
-  }
-  tick(); setInterval(tick, 1000);
 
   const form = $("#clubForm"), input = $("#clubEmail");
   if (localStorage.getItem("creed-club")) input.placeholder = "Ya estás dentro ✦";
@@ -646,12 +619,13 @@ $$(".reveal").forEach((el) => revObs.observe(el));
   });
 
   function renderLookbook() {
-    const items = PRODUCTS.flatMap((p) => p.looks.map((src, k) => ({ p, src, k })));
+    const items = PRODUCTS.flatMap((p) => (isLocked(p) && !isSoon(p) ? p.looks.slice(0, 1) : p.looks).map((src, k) => ({ p, src, k })));
     const sec = $("#lookbook"), rail = $("#lookRail");
     rail.innerHTML = items.map(({ p, src, k }) => `
-      <figure class="look" data-id="${p.id}" data-cursor="Ver">
-        <img src="${src}" alt="${p.name} — look ${k + 1}" loading="lazy" draggable="false" />
-        <figcaption><b>${p.name}</b><span class="mono">${money(p.price)}</span></figcaption>
+      <figure class="look${isLocked(p) ? " is-locked" : ""}" data-id="${p.id}" data-cursor="${isLocked(p) ? (isSoon(p) ? "Pronto" : "Oculta") : "Ver"}">
+        <img src="${src}" alt="${isLocked(p) ? "" : `${p.name} — look ${k + 1}`}" loading="lazy" draggable="false" class="${isLocked(p) ? "censor" : ""}" />
+        ${isLocked(p) ? `<span class="censor-label"><b>${isSoon(p) ? "Lo que sigue" : "Clasificada"}</b><span class=mono>${isSoon(p) ? "Próximamente" : "Aún no se revela"}</span></span>` : ""}
+        <figcaption><b>${shownName(p)}</b><span class="mono">${isLocked(p) ? "Pronto" : money(p.price)}</span></figcaption>
       </figure>`).join("");
     sec.hidden = false;
     rail.addEventListener("click", (e) => { const f = e.target.closest(".look"); if (f && !rail.dragged) openModal(f.dataset.id); });
@@ -695,8 +669,10 @@ $$(".reveal").forEach((el) => revObs.observe(el));
       sync();
       $("#foundWhere").textContent = `✦ Estaba en ${egg.dataset.where}`;
       $("#foundImg").src = cardFront(p);
-      $("#foundImg").alt = p.name;
-      $("#foundTitle").textContent = p.name;
+      $("#foundImg").alt = isLocked(p) ? "" : p.name;
+      $("#foundImg").classList.toggle("censor", isLocked(p));
+      $("#foundTitle").textContent = isLocked(p) ? (isSoon(p) ? p.name : "Prenda clasificada") : p.name;
+      $("#foundView").hidden = isLocked(p);
       $("#foundCount").textContent = found.length >= total
         ? `Encontraste las ${total} prendas ocultas ✦`
         : `Prendas ocultas: ${found.length} de ${total}`;
