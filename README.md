@@ -1,6 +1,6 @@
 # CREED · Celestial
 
-- **Tienda:** https://azem23k.github.io/creed/ — se instala en iPhone/Android como app.
+- **Tienda:** https://creed-society.github.io/ — se instala en iPhone/Android como app.
 - Los pedidos del carrito se envían por WhatsApp al número de `CONFIG.whatsapp` en `app.js`.
 
 ## Cómo cambiar cosas
