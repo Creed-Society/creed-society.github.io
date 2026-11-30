@@ -2,8 +2,8 @@
    - Archivos de la página: se sirven de la copia guardada y se actualizan en segundo plano.
    - Fotos: se guardan conforme se ven.
    Sube el número de SHELL cuando cambies la página para que todos reciban la versión nueva. */
-const SHELL = 'creed-shell-v1', IMGS = 'creed-imgs';
-const FILES = ['./', 'index.html', 'styles.css?v=7', 'app.js?v=7', 'manifest.webmanifest',
+const SHELL = 'creed-shell-v3', IMGS = 'creed-imgs';
+const FILES = ['./', 'index.html', 'styles.css?v=9', 'app.js?v=9', 'manifest.webmanifest',
   'assets/isotipo.png', 'assets/logotipo.png', 'icons/icon-192.png', 'icons/apple-touch-icon.png', 'icons/favicon.png'];
 
 self.addEventListener('install', (e) => {
