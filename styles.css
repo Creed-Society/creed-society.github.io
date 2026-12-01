@@ -669,3 +669,14 @@ img.censor { filter: blur(9px) brightness(.92) saturate(.85) !important; transfo
 
 [hidden] { display: none !important; }
 .look .censor-label { align-content: center; padding-bottom: 0; }
+
+/* ---------- sold out / sobre pedido ---------- */
+.was { opacity: .5; font-weight: 400; text-decoration-thickness: 1px; }
+.sold { font-family: var(--mono); font-size: .78em; letter-spacing: .1em; text-transform: uppercase; color: #efe3c2; }
+.tag.sold, .card__badge .tag.sold { background: rgba(6,6,8,.72); color: #f1ece2; box-shadow: 0 0 0 1px rgba(239,227,194,.45); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.card__order { position: absolute; left: 12px; bottom: 12px; z-index: 3; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; padding: 5px 10px; border-radius: 99px; background: rgba(6,6,8,.6); color: rgba(241,236,226,.85); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.card__price .sold { display: block; text-align: right; margin-top: 2px; }
+.modal__sold { display: grid; gap: 6px; padding: 14px 16px; border-radius: 14px; background: rgba(239,227,194,.06); box-shadow: inset 0 0 0 1px rgba(239,227,194,.22); font-size: 14px; line-height: 1.45; }
+.modal__sold b { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: #efe3c2; }
+.modal__sold span { color: rgba(241,236,226,.72); }
+.modal__sold strong { color: #f1ece2; }
