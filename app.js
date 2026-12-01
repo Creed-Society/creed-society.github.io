@@ -12,9 +12,9 @@ const CONFIG = {
 };
 
 const PRODUCTS = [
-  { id: "tank", name: "Training Society 868", line: "Cut-Off Tank", cat: "tank", price: 449, soldOut: true, tag: "Conjunto", set: "training", pair: "shorts",
+  { id: "tank", name: "Training Society 868", line: "Cut-Off Tank", cat: "tank", price: 650, soldOut: true, tag: "Conjunto", set: "training", pair: "shorts",
     desc: "Tank sin mangas para entrenar. 868 al frente con logos pequeños, Training Society en la espalda.", img: "tank" },
-  { id: "shorts", name: "Training Society Shorts", line: "Track Short", cat: "short", price: 549, soldOut: true, tag: "Conjunto", set: "training", pair: "tank",
+  { id: "shorts", name: "Training Society Shorts", line: "Track Short", cat: "short", price: 650, soldOut: true, tag: "Conjunto", set: "training", pair: "tank",
     desc: "Short con vivos blancos laterales, cintura con cordón y CREED 868 en la pierna.", img: "shorts" },
   // locked: "soon" = la que sigue (se ve censurada pero con nombre); true = censurada por completo
   { id: "jersey", name: "Block Jersey", line: "Unisex V-Neck", cat: "playera", price: 599, locked: "soon",
@@ -51,10 +51,10 @@ const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 const money = (n) => "$" + n.toLocaleString("es-MX") + " " + CONFIG.currency;
 const lerp = (a, b, t) => a + (b - a) * t;
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-const img = (p, side) => `assets/p/${p.img}-${side}.jpg?v=12`;
+const img = (p, side) => `assets/p/${p.img}-${side}.jpg?v=13`;
 // Fotos con modelo: assets/looks/<id>-front.jpg, <id>-back.jpg, <id>-extra.jpg (opcionales)
 const LOOK_SLOTS = ["front", "back", "extra"];
-const lookSrc = (p, slot) => `assets/looks/${p.id}-${slot}.jpg?v=12`;
+const lookSrc = (p, slot) => `assets/looks/${p.id}-${slot}.jpg?v=13`;
 const cardFront = (p) => (p.looks && p.looks[0]) || img(p, "front");
 const cardBack = (p) => (p.looks && p.looks[1]) || img(p, "back");
 function gallery(p) {
