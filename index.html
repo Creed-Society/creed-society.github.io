@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=13" />
+  <link rel="stylesheet" href="styles.css?v=14" />
 </head>
 <body>
   <!-- Loader -->
@@ -47,6 +47,7 @@
     <a href="#top" class="nav__logo" aria-label="CREED inicio"><img src="assets/logotipo.png" alt="Creed" /></a>
     <nav class="nav__links" aria-label="Principal">
       <a href="#shop">Shop</a>
+      <a href="#preventa">Preventa</a>
       <a href="#esencia">Esencia</a>
       <a href="#room">Room</a>
       <a href="#club">Club</a>
@@ -62,7 +63,7 @@
   </header>
 
   <div class="mobile-menu" id="mobileMenu">
-    <a href="#shop">Shop</a><a href="#esencia">Esencia</a><a href="#room">Room</a><a href="#club">Club</a>
+    <a href="#shop">Shop</a><a href="#preventa">Preventa</a><a href="#esencia">Esencia</a><a href="#room">Room</a><a href="#club">Club</a>
   </div>
 
   <main id="top">
@@ -92,7 +93,7 @@
           <p class="hero__lead">Streetwear de culto con alma celestial. Algodón lavado, cortes boxy y gráficos que bajan del cielo a tu rack.</p>
           <div class="hero__ctas">
             <a href="#shop" class="btn btn--light magnetic"><span>Ver prendas</span></a>
-            <a href="#club" class="btn btn--ghost magnetic"><span>Únete al club</span></a>
+            <a href="#preventa" class="btn btn--ghost magnetic"><span>Preventa</span></a>
           </div>
         </div>
 
@@ -147,6 +148,47 @@
       <div class="grid" id="grid"></div>
     </section>
 
+    <!-- PREVENTA -->
+    <section class="preventa section" id="preventa">
+      <div class="preventa__intro">
+        <p class="eyebrow mono">III — Preventa</p>
+        <h2 class="h2 reveal">Apártala <em>antes</em></h2>
+        <p class="muted">Elige la prenda y tu talla, y mándanos mensaje por WhatsApp. Te confirmamos precio, anticipo y fecha de entrega.</p>
+        <ol class="preventa__steps mono muted">
+          <li><b>01</b> Elige prenda y talla</li>
+          <li><b>02</b> Envía tu mensaje</li>
+          <li><b>03</b> Apartas con anticipo</li>
+        </ol>
+      </div>
+      <form class="preventa__card glass" id="pvForm" novalidate>
+        <div>
+          <div class="modal__label mono"><span>Prenda</span></div>
+          <div class="pv-items" id="pvItems"></div>
+        </div>
+        <div class="pv-row">
+          <div>
+            <div class="modal__label mono"><span>Talla</span></div>
+            <div class="sizes" id="pvSizes"></div>
+          </div>
+          <div>
+            <div class="modal__label mono"><span>Cantidad</span></div>
+            <div class="qty">
+              <button type="button" id="pvMinus" aria-label="Menos">−</button>
+              <span id="pvQty">1</span>
+              <button type="button" id="pvPlus" aria-label="Más">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="pv-fields">
+          <label><span class="mono muted">Nombre</span><input id="pvName" autocomplete="name" placeholder="Tu nombre" required /></label>
+          <label><span class="mono muted">Ciudad</span><input id="pvCity" autocomplete="address-level2" placeholder="Opcional" /></label>
+        </div>
+        <label class="pv-note"><span class="mono muted">Mensaje</span><textarea id="pvNote" rows="2" placeholder="Opcional: dudas, fecha…"></textarea></label>
+        <button class="btn btn--light btn--block" type="submit"><span>Enviar mensaje por WhatsApp</span></button>
+        <p class="pv-foot mono muted">Se abre WhatsApp con tu mensaje listo</p>
+      </form>
+    </section>
+
     <!-- ESENCIA / MANIFESTO -->
     <section class="esencia section" id="esencia">
       <div class="esencia__media" id="spot">
@@ -155,7 +197,7 @@
         <span class="esencia__hint mono">Mueve la luz</span>
       </div>
       <div class="esencia__text">
-        <p class="eyebrow mono">III — Esencia</p>
+        <p class="eyebrow mono">IV — Esencia</p>
         <p class="manifesto" id="manifesto">
           Creed no es un logo. Es una marca que se lleva en la piel. Una estrella partida que dice lo que crees sin pedir permiso. Hecho para los que entrenan de noche, los que crean en su cuarto y los que se visten para sí mismos.
         </p>
@@ -172,7 +214,7 @@
       <div class="room__sticky">
         <div class="room__head">
           <div>
-            <p class="eyebrow mono">IV — Creed Room</p>
+            <p class="eyebrow mono">V — Creed Room</p>
             <h2 class="h2">Donde vive <em>la ropa</em></h2>
           </div>
           <div class="room__controls">
@@ -237,7 +279,7 @@
   <footer class="footer">
     <img src="assets/logotipo.png" alt="Creed" class="footer__logo" />
     <div class="footer__cols mono">
-      <div><span class="muted">Tienda</span><a href="#shop">Prendas</a><a href="#club">Club</a></div>
+      <div><span class="muted">Tienda</span><a href="#shop">Prendas</a><a href="#preventa">Preventa</a><a href="#club">Club</a></div>
       <div><span class="muted">Ayuda</span><a href="#">Envíos</a><a href="#">Cambios</a><a href="#">Contacto</a></div>
       <div><span class="muted">Social</span><a href="#">Instagram</a><a href="#">TikTok</a></div>
     </div>
@@ -320,6 +362,6 @@
 
   <div class="toast" id="toast" role="status"></div>
 
-  <script src="app.js?v=13"></script>
+  <script src="app.js?v=14"></script>
 </body>
 </html>

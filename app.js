@@ -41,7 +41,12 @@ function orderOnRequest(p, size, qty) {
 }
 const shownName = (p) => (!isLocked(p) || isSoon(p) ? p.name : "Clasificada");
 function lockedToast(p) {
-  toast(isSoon(p) ? "✦ Block Jersey es lo que sigue — únete al club para saber cuándo" : "✦ Esta prenda todavía no se revela");
+  if (isSoon(p)) { goPreventa(p.id); return toast("✦ Block Jersey ya está en preventa — apártala aquí"); }
+  toast("✦ Esta prenda todavía no se revela");
+}
+function goPreventa(id) {
+  window.pvSelect?.(id);
+  document.getElementById("preventa").scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
 }
 const SIZES = ["S", "M", "L", "XL", "XXL"];
 
@@ -51,10 +56,10 @@ const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 const money = (n) => "$" + n.toLocaleString("es-MX") + " " + CONFIG.currency;
 const lerp = (a, b, t) => a + (b - a) * t;
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-const img = (p, side) => `assets/p/${p.img}-${side}.jpg?v=13`;
+const img = (p, side) => `assets/p/${p.img}-${side}.jpg?v=14`;
 // Fotos con modelo: assets/looks/<id>-front.jpg, <id>-back.jpg, <id>-extra.jpg (opcionales)
 const LOOK_SLOTS = ["front", "back", "extra"];
-const lookSrc = (p, slot) => `assets/looks/${p.id}-${slot}.jpg?v=13`;
+const lookSrc = (p, slot) => `assets/looks/${p.id}-${slot}.jpg?v=14`;
 const cardFront = (p) => (p.looks && p.looks[0]) || img(p, "front");
 const cardBack = (p) => (p.looks && p.looks[1]) || img(p, "back");
 function gallery(p) {
@@ -163,7 +168,7 @@ const sectionObs = new IntersectionObserver((ents) => {
     if (en.isIntersecting) navLinks.forEach((a) => a.classList.toggle("is-active", a.getAttribute("href") === "#" + en.target.id));
   });
 }, { rootMargin: "-45% 0px -50% 0px" });
-["shop", "esencia", "room", "club"].forEach((id) => sectionObs.observe(document.getElementById(id)));
+["shop", "preventa", "esencia", "room", "club"].forEach((id) => sectionObs.observe(document.getElementById(id)));
 
 const menuBtn = $("#menuBtn"), mobileMenu = $("#mobileMenu");
 menuBtn.addEventListener("click", () => {
@@ -567,6 +572,53 @@ $("#mAdd").addEventListener("click", () => {
     });
     h.addEventListener("pointerleave", () => tip.classList.remove("show"));
     h.addEventListener("click", () => { tip.classList.remove("show"); openModal(p.id); });
+  });
+})();
+
+/* ---------- preventa: mensaje por WhatsApp ---------- */
+(function preventa() {
+  const items = [
+    ...PRODUCTS.filter((p) => isSoon(p)).map((p) => ({ id: p.id, name: p.name, sub: "Preventa · precio por confirmar", src: cardFront(p), blur: true })),
+    ...PRODUCTS.filter((p) => !isLocked(p)).map((p) => ({ id: p.id, name: p.name, sub: `${p.line} · ${money(p.price)}`, src: cardFront(p) })),
+    { id: "set", name: "Conjunto Training Society", sub: "Tank + Short", src: cardFront(byId("tank")) },
+  ];
+  const st = { id: items[0].id, size: null, qty: 1 };
+  const box = $("#pvItems");
+  box.innerHTML = items.map((x) => `<button type="button" data-id="${x.id}"><span class="pv-thumb"><img src="${x.src}" alt="" class="${x.blur ? "censor" : ""}" loading="lazy" /></span><span><b>${x.name}</b><span class="mono muted">${x.sub}</span></span></button>`).join("");
+  const select = (id) => {
+    if (!items.some((x) => x.id === id)) return;
+    st.id = id;
+    $$("#pvItems button").forEach((b) => b.classList.toggle("is-on", b.dataset.id === id));
+  };
+  window.pvSelect = select;
+  select(st.id);
+  box.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) select(b.dataset.id); });
+  $("#pvSizes").innerHTML = SIZES.map((s) => `<button type="button" data-size="${s}">${s}</button>`).join("");
+  $("#pvSizes").addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    st.size = b.dataset.size;
+    $$("#pvSizes button").forEach((x) => x.classList.toggle("is-on", x === b));
+    $("#pvSizes").classList.remove("need");
+  });
+  $("#pvMinus").addEventListener("click", () => { st.qty = Math.max(1, st.qty - 1); $("#pvQty").textContent = st.qty; });
+  $("#pvPlus").addEventListener("click", () => { st.qty = Math.min(9, st.qty + 1); $("#pvQty").textContent = st.qty; });
+  $("#pvForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (!st.size) { const s = $("#pvSizes"); s.classList.remove("need"); void s.offsetWidth; s.classList.add("need"); return toast("Elige tu talla"); }
+    const name = $("#pvName").value.trim();
+    if (!name) { $("#pvName").focus(); return toast("Escribe tu nombre"); }
+    const it = items.find((x) => x.id === st.id);
+    const city = $("#pvCity").value.trim(), note = $("#pvNote").value.trim();
+    const msg = [
+      "Hola CREED ✦ Quiero apartar en preventa:",
+      `• ${it.name} — talla ${st.size} x${st.qty}`,
+      `Nombre: ${name}`,
+      city && `Ciudad: ${city}`,
+      note && `Nota: ${note}`,
+      "¿Me pasan precio, anticipo y fecha de entrega?",
+    ].filter(Boolean).join("\n");
+    window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+    toast("✦ Abriendo WhatsApp con tu mensaje");
   });
 })();
 
