@@ -17,7 +17,7 @@ const PRODUCTS = [
   { id: "shorts", name: "Training Society Shorts", line: "Track Short", cat: "short", price: 650, soldOut: true, tag: "Conjunto", set: "training", pair: "tank",
     desc: "Short con vivos blancos laterales, cintura con cordón y CREED 868 en la pierna.", img: "shorts" },
   // locked: "soon" = la que sigue (se ve censurada pero con nombre); true = censurada por completo
-  { id: "jersey", name: "Block Jersey", line: "Unisex V-Neck", cat: "playera", price: 599, locked: "soon",
+  { id: "jersey", name: "Block Jersey", line: "Unisex V-Neck", cat: "playera", price: 599, preorder: true, tag: "Preventa", hot: true,
     desc: "Bloques negro y blanco en hombros, logo oval al frente y C.REED en la espalda. Vibra de uniforme.", img: "jersey" },
   { id: "society", name: "Creed Society Tiger", line: "Sun Fade Distressed Boxy", cat: "playera", price: 649, locked: true,
     desc: "Lavado sun fade y bordes desgastados.", img: "society" },
@@ -34,9 +34,11 @@ const PRODUCTS = [
 const isLocked = (p) => !!p.locked;
 const isSoon = (p) => p.locked === "soon";
 const isSoldOut = (p) => !!p.soldOut;
-const priceHTML = (p) => (isSoldOut(p) ? `<s class="was">${money(p.price)}</s> <span class="sold">Sold Out</span>` : money(p.price));
+const isPre = (p) => !!p.preorder;
+const onRequest = (p) => isSoldOut(p) || isPre(p);
+const priceHTML = (p) => (isSoldOut(p) ? `<s class="was">${money(p.price)}</s> <span class="sold">Sold Out</span>` : isPre(p) ? `<span class="sold">Preventa</span>` : money(p.price));
 function orderOnRequest(p, size, qty) {
-  const msg = `Hola CREED ✦ Me interesa pedir sobre pedido (precio de reposición):\n• ${p.name} — talla ${size} x${qty}\n¿Me pasan precio y tiempo de entrega?`;
+  const msg = `Hola CREED ✦ ${isPre(p) ? "Quiero apartar en preventa" : "Me interesa pedir sobre pedido (precio de reposición)"}:\n• ${p.name} — talla ${size} x${qty}\n¿Me pasan precio y tiempo de entrega?`;
   window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
 }
 const shownName = (p) => (!isLocked(p) || isSoon(p) ? p.name : "Clasificada");
@@ -56,10 +58,10 @@ const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 const money = (n) => "$" + n.toLocaleString("es-MX") + " " + CONFIG.currency;
 const lerp = (a, b, t) => a + (b - a) * t;
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-const img = (p, side) => `assets/p/${p.img}-${side}.jpg?v=14`;
+const img = (p, side) => `assets/p/${p.img}-${side}.jpg?v=15`;
 // Fotos con modelo: assets/looks/<id>-front.jpg, <id>-back.jpg, <id>-extra.jpg (opcionales)
 const LOOK_SLOTS = ["front", "back", "extra"];
-const lookSrc = (p, slot) => `assets/looks/${p.id}-${slot}.jpg?v=14`;
+const lookSrc = (p, slot) => `assets/looks/${p.id}-${slot}.jpg?v=15`;
 const cardFront = (p) => (p.looks && p.looks[0]) || img(p, "front");
 const cardBack = (p) => (p.looks && p.looks[1]) || img(p, "back");
 function gallery(p) {
@@ -255,9 +257,9 @@ grid.innerHTML = PRODUCTS.map((p, i) => {
         <img class="back${p.looks?.length > 1 ? " is-look" : ""}" src="${cardBack(p)}" alt="${p.name} — espalda" loading="lazy" />
         <span class="card__shine"></span>
         ${isSoldOut(p) ? `<span class="card__badge"><span class="tag sold">Sold Out</span></span>` : p.tag ? `<span class="card__badge"><span class="tag ${p.hot ? "hot" : ""}">${p.tag}</span></span>` : ""}
-        ${isSoldOut(p) ? `<span class="card__order mono">Sobre pedido</span>` : ""}
+        ${isSoldOut(p) ? `<span class="card__order mono">Sobre pedido</span>` : isPre(p) ? `<span class="card__order mono">Apártala ya</span>` : ""}
         <span class="card__side">0${i + 1}</span>
-        ${isSoldOut(p) ? "" : `<button class="card__quick" aria-label="Agregar ${p.name} rápido" data-quick="${p.id}">+</button>`}
+        ${onRequest(p) ? "" : `<button class="card__quick" aria-label="Agregar ${p.name} rápido" data-quick="${p.id}">+</button>`}
       </div>
     </div>
     <div class="card__meta">
@@ -320,7 +322,7 @@ placeGlider();
 
 /* ---------- cart ---------- */
 let cart = [];
-try { cart = JSON.parse(localStorage.getItem("creed-cart") || "[]").filter((l) => byId(l.id) && !isLocked(byId(l.id)) && !isSoldOut(byId(l.id))); } catch { cart = []; }
+try { cart = JSON.parse(localStorage.getItem("creed-cart") || "[]").filter((l) => byId(l.id) && !isLocked(byId(l.id)) && !onRequest(byId(l.id))); } catch { cart = []; }
 const saveCart = () => localStorage.setItem("creed-cart", JSON.stringify(cart));
 
 function addToCart(id, size, qty = 1) {
@@ -349,7 +351,7 @@ let preferredSize = "M";
 function quickAdd(id, el) {
   const p = byId(id);
   if (isLocked(p)) return lockedToast(p);
-  if (isSoldOut(p)) return openModal(id);
+  if (onRequest(p)) return openModal(id);
   flyToCart(el, cardFront(p));
   setTimeout(() => addToCart(id, preferredSize), reduce ? 0 : 650);
   toast(`✦ ${p.name} · talla ${preferredSize} agregada`);
@@ -423,8 +425,11 @@ function openModal(id) {
   $("#mLine").textContent = p.line;
   $("#mName").textContent = p.name;
   $("#mPrice").innerHTML = priceHTML(p);
-  $("#mSold").hidden = !isSoldOut(p);
-  $("#mAdd span").textContent = isSoldOut(p) ? "Pedir sobre pedido por WhatsApp" : "Agregar al carrito";
+  $("#mSold").hidden = !onRequest(p);
+  $("#mSold").innerHTML = isPre(p)
+    ? "<b>Preventa abierta</b><span>Elige tu talla y apártala por WhatsApp. Te confirmamos <strong>precio, anticipo y fecha de entrega</strong>.</span>"
+    : "<b>Agotada · disponible sobre pedido</b><span>Esta prenda ya se vendió. Si te interesa, elige tu talla y pídela sobre pedido a <strong>precio de reposición</strong>; te confirmamos precio y tiempo de entrega por WhatsApp.</span>";
+  $("#mAdd span").textContent = isPre(p) ? "Apartar en preventa por WhatsApp" : isSoldOut(p) ? "Pedir sobre pedido por WhatsApp" : "Agregar al carrito";
   $("#mDesc").textContent = p.desc;
   const setBtn = $("#mSet");
   if (p.pair) {
@@ -486,7 +491,7 @@ $("#mAdd").addEventListener("click", () => {
     return toast("Elige tu talla primero");
   }
   const p = byId(mState.id);
-  if (isSoldOut(p)) { orderOnRequest(p, mState.size, mState.qty); return toast("✦ Abriendo WhatsApp para tu pedido"); }
+  if (onRequest(p)) { orderOnRequest(p, mState.size, mState.qty); return toast("✦ Abriendo WhatsApp para tu pedido"); }
   flyToCart($("#mImg"), cardFront(p));
   addToCart(mState.id, mState.size, mState.qty);
   toast(`✦ ${p.name} · ${mState.size} ×${mState.qty} en tu carrito`);
@@ -564,7 +569,7 @@ $("#mAdd").addEventListener("click", () => {
     h.addEventListener("pointerenter", () => {
       tip.innerHTML = isLocked(p)
         ? `<img src="${cardFront(p)}" alt="" class="censor" /><div><b>${shownName(p)}</b><span class="mono muted">${isSoon(p) ? "Próximamente" : "Aún no se revela"}</span></div>`
-        : `<img src="${cardFront(p)}" alt="" /><div><b>${p.name}</b><span class="mono muted">${isSoldOut(p) ? "Sold Out · sobre pedido" : money(p.price)}</span></div>`;
+        : `<img src="${cardFront(p)}" alt="" /><div><b>${p.name}</b><span class="mono muted">${isSoldOut(p) ? "Sold Out · sobre pedido" : isPre(p) ? "Preventa" : money(p.price)}</span></div>`;
       const r = h.getBoundingClientRect();
       tip.style.left = Math.min(innerWidth - 230, r.right + 10) + "px";
       tip.style.top = r.top - 10 + "px";
@@ -578,8 +583,8 @@ $("#mAdd").addEventListener("click", () => {
 /* ---------- preventa: mensaje por WhatsApp ---------- */
 (function preventa() {
   const items = [
-    ...PRODUCTS.filter((p) => isSoon(p)).map((p) => ({ id: p.id, name: p.name, sub: "Preventa · precio por confirmar", src: cardFront(p), blur: true })),
-    ...PRODUCTS.filter((p) => !isLocked(p)).map((p) => ({ id: p.id, name: p.name, sub: `${p.line} · ${money(p.price)}`, src: cardFront(p) })),
+    ...PRODUCTS.filter((p) => isPre(p)).map((p) => ({ id: p.id, name: p.name, sub: "Preventa · precio por confirmar", src: cardFront(p) })),
+    ...PRODUCTS.filter((p) => !isLocked(p) && !isPre(p)).map((p) => ({ id: p.id, name: p.name, sub: `${p.line} · ${money(p.price)}`, src: cardFront(p) })),
     { id: "set", name: "Conjunto Training Society", sub: "Tank + Short", src: cardFront(byId("tank")) },
   ];
   const st = { id: items[0].id, size: null, qty: 1 };
