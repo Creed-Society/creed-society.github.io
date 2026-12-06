@@ -644,7 +644,7 @@ input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border: 0; bo
 .modal__set i { font-style: normal; font-size: 18px; color: #efe3c2; }
 
 /* ---------- prendas censuradas ---------- */
-img.censor { filter: blur(9px) brightness(.92) saturate(.85) !important; transform: scale(1.08) !important; }
+img.censor { transform: scale(1.04) !important; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; pointer-events: none; }
 .card.is-locked { cursor: not-allowed; }
 .card.is-soon { cursor: pointer; }
 .card.is-locked .card__inner { background: #0b0c10; }

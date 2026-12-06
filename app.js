@@ -58,11 +58,13 @@ const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 const money = (n) => "$" + n.toLocaleString("es-MX") + " " + CONFIG.currency;
 const lerp = (a, b, t) => a + (b - a) * t;
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-const img = (p, side) => `assets/p/${p.img}-${side}.jpg?v=15`;
+const img = (p, side) => `assets/p/${p.img}-${side}.jpg?v=16`;
 // Fotos con modelo: assets/looks/<id>-front.jpg, <id>-back.jpg, <id>-extra.jpg (opcionales)
 const LOOK_SLOTS = ["front", "back", "extra"];
-const lookSrc = (p, slot) => `assets/looks/${p.id}-${slot}.jpg?v=15`;
-const cardFront = (p) => (p.looks && p.looks[0]) || img(p, "front");
+const lookSrc = (p, slot) => `assets/looks/${p.id}-${slot}.jpg?v=16`;
+// Las prendas censuradas solo tienen una copia ya desenfocada en assets/c/; sus fotos originales no se publican.
+const censoredSrc = (p) => `assets/c/${p.id}.jpg?v=16`;
+const cardFront = (p) => (isLocked(p) ? censoredSrc(p) : (p.looks && p.looks[0]) || img(p, "front"));
 const cardBack = (p) => (p.looks && p.looks[1]) || img(p, "back");
 function gallery(p) {
   const g = (p.looks || []).map((src, i) => ({ src, label: "Look " + (i + 1) }));
@@ -676,6 +678,7 @@ $$(".reveal").forEach((el) => revObs.observe(el));
 (function loadLooks() {
   const probe = (src) => new Promise((res) => { const i = new Image(); i.onload = () => res(src); i.onerror = () => res(null); i.src = src; });
   Promise.all(PRODUCTS.map(async (p) => {
+    if (isLocked(p)) { p.looks = []; return; }
     const found = await Promise.all(LOOK_SLOTS.map((s) => probe(lookSrc(p, s))));
     p.looks = found.filter(Boolean);
   })).then(() => {
