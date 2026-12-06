@@ -2,8 +2,8 @@
    - Archivos de la página: se sirven de la copia guardada y se actualizan en segundo plano.
    - Fotos: se guardan conforme se ven.
    Sube el número de SHELL cuando cambies la página para que todos reciban la versión nueva. */
-const SHELL = 'creed-shell-v10', IMGS = 'creed-imgs';
-const FILES = ['./', 'index.html', 'styles.css?v=16', 'app.js?v=16', 'manifest.webmanifest',
+const SHELL = 'creed-shell-v11', IMGS = 'creed-imgs-v2';
+const FILES = ['./', 'index.html', 'styles.css?v=17', 'app.js?v=17', 'manifest.webmanifest',
   'assets/isotipo.png', 'assets/logotipo.png', 'icons/icon-192.png', 'icons/apple-touch-icon.png', 'icons/favicon.png'];
 
 self.addEventListener('install', (e) => {
@@ -11,7 +11,8 @@ self.addEventListener('install', (e) => {
 });
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys()
-    .then((keys) => Promise.all(keys.filter((k) => k.startsWith('creed-shell') && k !== SHELL).map((k) => caches.delete(k))))
+    // Borra todo lo guardado por versiones anteriores, incluidas fotos de prendas que ya no están en la página.
+    .then((keys) => Promise.all(keys.filter((k) => k !== SHELL && k !== IMGS).map((k) => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 

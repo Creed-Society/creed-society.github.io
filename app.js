@@ -16,19 +16,8 @@ const PRODUCTS = [
     desc: "Tank sin mangas para entrenar. 868 al frente con logos pequeños, Training Society en la espalda.", img: "tank" },
   { id: "shorts", name: "Training Society Shorts", line: "Track Short", cat: "short", price: 650, soldOut: true, tag: "Conjunto", set: "training", pair: "tank",
     desc: "Short con vivos blancos laterales, cintura con cordón y CREED 868 en la pierna.", img: "shorts" },
-  // locked: "soon" = la que sigue (se ve censurada pero con nombre); true = censurada por completo
   { id: "jersey", name: "Block Jersey", line: "Unisex V-Neck", cat: "playera", price: 599, preorder: true, tag: "Preventa", hot: true,
     desc: "Bloques negro y blanco en hombros, logo oval al frente y C.REED en la espalda. Vibra de uniforme.", img: "jersey" },
-  { id: "society", name: "Creed Society Tiger", line: "Sun Fade Distressed Boxy", cat: "playera", price: 649, locked: true,
-    desc: "Lavado sun fade y bordes desgastados.", img: "society" },
-  { id: "vision", name: "Vision", line: "Vintage Washed Oversized", cat: "playera", price: 699, locked: true,
-    desc: "Corte oversized con lavado vintage.", img: "vision" },
-  { id: "spider", name: "Web Studded", line: "Washed Boxy Studded", cat: "playera", price: 699, locked: true,
-    desc: "Cuello con estoperoles metálicos.", img: "spider" },
-  { id: "tiger", name: "CS Tiger", line: "Boxy Tee", cat: "playera", price: 549, locked: true,
-    desc: "La básica que no es básica.", img: "tiger" },
-  { id: "tribal", name: "Tribal Pinstripe", line: "Boxy Tee", cat: "playera", price: 599, locked: true,
-    desc: "Tela con rayas finas.", img: "tribal" },
 ];
 // Cómo se muestra una prenda bloqueada
 const isLocked = (p) => !!p.locked;
@@ -58,13 +47,11 @@ const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 const money = (n) => "$" + n.toLocaleString("es-MX") + " " + CONFIG.currency;
 const lerp = (a, b, t) => a + (b - a) * t;
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-const img = (p, side) => `assets/p/${p.img}-${side}.jpg?v=16`;
+const img = (p, side) => `assets/p/${p.img}-${side}.jpg?v=17`;
 // Fotos con modelo: assets/looks/<id>-front.jpg, <id>-back.jpg, <id>-extra.jpg (opcionales)
 const LOOK_SLOTS = ["front", "back", "extra"];
-const lookSrc = (p, slot) => `assets/looks/${p.id}-${slot}.jpg?v=16`;
-// Las prendas censuradas solo tienen una copia ya desenfocada en assets/c/; sus fotos originales no se publican.
-const censoredSrc = (p) => `assets/c/${p.id}.jpg?v=16`;
-const cardFront = (p) => (isLocked(p) ? censoredSrc(p) : (p.looks && p.looks[0]) || img(p, "front"));
+const lookSrc = (p, slot) => `assets/looks/${p.id}-${slot}.jpg?v=17`;
+const cardFront = (p) => (p.looks && p.looks[0]) || img(p, "front");
 const cardBack = (p) => (p.looks && p.looks[1]) || img(p, "back");
 function gallery(p) {
   const g = (p.looks || []).map((src, i) => ({ src, label: "Look " + (i + 1) }));
